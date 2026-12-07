@@ -574,7 +574,7 @@ function compose(){
     sec.querySelectorAll(".dir").forEach(d=>{const v=data["d"+d.dataset.dir]; if(v) lines.push("Направление "+textOf(d.querySelector(".L"))+" «"+textOf(d.querySelector("h4"))+"»: "+(v==="yes"?"близко":"не моё"));});
     sec.querySelectorAll(".vote button[aria-pressed=true]").forEach(b=>lines.push(b.dataset.label+": "+(b.dataset.v==="yes"?"нравится":"не моё")));
     sec.querySelectorAll("input[type=checkbox][data-k]").forEach(c=>{if(c.checked) lines.push("[x] "+textOf(c.parentElement.querySelector("span")));});
-    sec.querySelectorAll(".q").forEach(q=>{const t=q.querySelector("textarea"); const v=(data[t.dataset.k]||"").trim(); if(v) lines.push(textOf(q.querySelector("label"))+"\n→ "+v);});
+    sec.querySelectorAll(".q").forEach(q=>{const t=q.querySelector("textarea"); const v=(data[t.dataset.k]||"").trim(); if(v){const lb=q.querySelector("label"), num=textOf(lb.querySelector("b")); lines.push(num+". "+textOf(lb).slice(num.length).trim()+"\n→ "+v);}});
     if(lines.length){out.push(n.textContent+". "+h.textContent.toUpperCase()); out.push(...lines); out.push("");}
   });
   if(out.length<=3) out.push("Пока ничего не заполнено.");
