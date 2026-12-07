@@ -563,11 +563,12 @@ async function syncNow(force){
   const p=payload();
   if(!force && p.json===lastSent) return true;
   try{
-    await fetch(FORM,{method:"POST",mode:"no-cors",body:p.body,keepalive:true});
+    try{ await fetch(FORM,{method:"POST",mode:"no-cors",body:p.body}); }
+    catch(first){ await new Promise(r=>setTimeout(r,2500)); await fetch(FORM,{method:"POST",mode:"no-cors",body:p.body}); }
     lastSent=p.json; lastSyncAt=Date.now(); try{localStorage.setItem(KEY+"_sent",lastSent)}catch(e){}
     statusEl.className="status ok"; statusText.textContent="Сохранено и передано в "+hhmm(new Date());
     return true;
-  }catch(e){ statusText.textContent="Сохранено на устройстве, передадим позже"; return false; }
+  }catch(e){ statusText.textContent="Сохранено на устройстве, передадим позже"; syncTimer=setTimeout(()=>syncNow(false),60000); return false; }
 }
 function scheduleSync(){
   clearTimeout(syncTimer);
