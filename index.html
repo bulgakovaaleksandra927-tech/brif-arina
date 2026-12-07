@@ -187,7 +187,8 @@ footer{padding:40px 0;border-top:1px solid var(--line);font-size:13px;color:var(
 footer b{font:500 20px/1 var(--serif);color:var(--ink);display:block;margin-bottom:6px}
 
 /* появление: включается, только если скрипт загрузился */
-.js .rv{opacity:0;transform:translateY(32px)}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.js .rv{opacity:1;transform:none}.quote .w{opacity:1}html{scroll-behavior:auto}}
 @media print{.top,.bar,.actions,.pick,.vote,.toast{display:none}.js .rv{opacity:1;transform:none}.quote{background:none;color:var(--ink)}.quote .w{opacity:1}section.s{break-inside:avoid-page}}
 </style>
@@ -624,19 +625,24 @@ if(reduce) words.forEach(w=>w.classList.add("on")); else {addEventListener("scro
 </script>
 <script type="module">
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const show = () => document.querySelectorAll(".rv").forEach(e => { e.style.opacity = 1; e.style.transform = "none"; });
-if (reduce) show();
+const all = [...document.querySelectorAll(".rv")];
+const showAll = () => all.forEach(e => e.classList.add("in"));
+if (reduce || !("IntersectionObserver" in window)) showAll();
 else {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  all.forEach(e => io.observe(e));
+  // запасной путь: всё, что уже выше низа экрана, показываем без ожидания
+  const sweep = () => all.forEach(e => { if (!e.classList.contains("in") && e.getBoundingClientRect().top < innerHeight) e.classList.add("in"); });
+  addEventListener("scroll", () => requestAnimationFrame(sweep), { passive: true });
+  setTimeout(sweep, 1200);
   try {
-    const { animate, inView, stagger } = await import("https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm");
+    const { animate, stagger } = await import("https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm");
     const ease = [0.22, 1, 0.36, 1];
     animate(".hero h1 .l span", { y: ["105%", "0%"] }, { duration: 1.1, delay: stagger(0.12), ease });
     animate(".hero .eyebrow, .hero .lead, .hero .meta", { opacity: [0, 1], y: [16, 0] }, { duration: 0.8, delay: stagger(0.1, { startDelay: 0.45 }), ease });
     animate(".hero .stamp", { opacity: [0, 1], rotate: [-30, -12], scale: [0.8, 1] }, { duration: 1.2, delay: 0.9, ease });
-    inView(".rv", (e) => { animate(e, { opacity: 1, y: [32, 0] }, { duration: 0.7, ease }); }, { margin: "0px 0px -8% 0px" });
-  } catch (err) { show(); }
+  } catch (err) { /* без анимации первого экрана всё читается */ }
 }
-setTimeout(() => document.querySelectorAll(".rv").forEach(e => { if (getComputedStyle(e).opacity === "0" && e.getBoundingClientRect().top < innerHeight) { e.style.opacity = 1; e.style.transform = "none"; } }), 4000);
 </script>
 </body>
 </html>
