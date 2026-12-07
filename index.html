@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Бриф на сайт · Арина Камбарова</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Бриф на сайт галереи «Все свои», электронного журнала и будущих проектов Арины Камбаровой">
+<meta property="og:title" content="Бриф на сайт · Арина Камбарова">
+<meta property="og:description" content="Галерея «Все свои», журнал и всё, что будет дальше">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7F3EE'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23C8181F'%3EВС%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant.ttf) format("truetype");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-italic.ttf) format("truetype");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Onest";src:url(fonts/onest.ttf) format("truetype");font-weight:100 900;font-display:swap}
+:root{
+  --paper:#F7F3EE; --card:#FFFDFB; --ink:#1C1A19; --muted:#6E6862; --line:#E5DED6; --blush:#F4E9E5; --linen:#EFE8DF;
+  --red:#C8181F; --red-deep:#9E1218;
+  --serif:"Cormorant","Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Onest",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:#fff}
+a{color:var(--red-deep)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.narrow{max-width:760px}
+
+/* верхняя полоса */
+.bar{position:fixed;inset:0 0 auto 0;height:3px;z-index:50;background:transparent}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .4s var(--ease)}
+.top{position:sticky;top:0;z-index:40;background:rgba(247,243,238,.94);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.mark{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.mark b{color:var(--red)}
+.status{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.status .dot{width:7px;height:7px;border-radius:50%;background:#B9B2AA;transition:background .3s}
+.status.ok .dot{background:#3E7D52}
+.status.busy .dot{background:var(--red)}
+.top nav{display:flex;gap:18px;font-size:13px}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+@media(max-width:900px){.top nav{display:none}}
+
+/* первый экран */
+.hero{min-height:calc(100svh - 56px);display:grid;align-content:center;padding:72px 0 56px;position:relative;overflow:hidden}
+.eyebrow{font:600 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.hero h1{font:500 clamp(64px,13vw,184px)/.88 var(--serif);letter-spacing:-.02em;margin:22px 0 0}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .l span{display:inline-block}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--red)}
+.hero .lead{font:italic 400 clamp(22px,3vw,32px)/1.25 var(--serif);color:var(--muted);margin:28px 0 0;max-width:640px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:44px;font-size:13px;color:var(--muted)}
+.hero .meta span b{color:var(--ink);font-weight:600}
+.hero .stamp{position:absolute;right:28px;bottom:56px;width:132px;height:132px;border:1px solid var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;font:600 10px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red);transform:rotate(-12deg)}
+.hero .stamp b{display:block;font:italic 500 30px/1 var(--serif);letter-spacing:0;text-transform:none}
+@media(max-width:700px){.hero .stamp{display:none}}
+
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:64px 0;border-top:1px solid var(--line)}
+.intro p{margin:0 0 14px;font-size:17px}
+.how{list-style:none;margin:0;padding:0;counter-reset:h}
+.how li{counter-increment:h;padding:14px 0 14px 44px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.how li:before{content:"0" counter(h);position:absolute;left:0;top:12px;font:500 22px/1 var(--serif);color:var(--red)}
+@media(max-width:800px){.intro{grid-template-columns:1fr;gap:24px}}
+
+/* секции */
+section.s{padding:88px 0 40px;border-top:1px solid var(--line)}
+section.tint{background:var(--linen)}
+section.blush{background:var(--blush)}
+.sh{display:grid;grid-template-columns:120px 1fr;gap:24px;margin-bottom:28px}
+.sh .n{font:400 clamp(56px,8vw,96px)/.85 var(--serif);color:var(--red)}
+.sh h2{font:500 clamp(34px,5vw,58px)/1 var(--serif);margin:6px 0 12px;letter-spacing:-.01em}
+.sh p{margin:0;color:var(--muted);font-size:16px;max-width:620px}
+@media(max-width:700px){.sh{grid-template-columns:1fr;gap:4px}}
+.body{margin-left:144px}
+@media(max-width:700px){.body{margin-left:0}}
+h3{font:600 24px/1.15 var(--serif);margin:36px 0 12px}
+
+/* портрет */
+.traits{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+.trait{padding:18px 0;border-top:1px solid var(--line)}
+.trait h4{font:600 22px/1.15 var(--serif);margin:0 0 6px}
+.trait h4 i{color:var(--red);font-weight:500;margin-right:8px;font-size:16px;font-style:normal;font-family:var(--sans)}
+.trait p{margin:0;font-size:15px}
+@media(max-width:800px){.traits{grid-template-columns:1fr}}
+
+/* большая фраза */
+.quote{padding:120px 0;border-top:1px solid var(--line);background:var(--ink);color:#F4EEE8}
+.quote p{font:500 clamp(38px,6.4vw,84px)/1.04 var(--serif);margin:0;letter-spacing:-.01em}
+.quote .w{opacity:.22;transition:opacity .5s var(--ease)}
+.quote .w.on{opacity:1}
+.quote .w.r{color:#FF6A6F}
+.quote cite{display:block;margin-top:28px;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#B9AFA6;font-style:normal}
+
+/* поля */
+.q{margin:30px 0 8px}
+.q label,.q .ql{display:block;font-weight:600;font-size:16px;margin-bottom:10px}
+.q label b,.q .ql b{color:var(--red);font-weight:600;margin-right:6px}
+.q .hint{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:4px}
+textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:14px 16px;font:16px/1.55 var(--sans);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+textarea.sm{min-height:56px}
+textarea::placeholder{color:#AFA69D}
+textarea:focus,input:focus-visible,button:focus-visible{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(200,24,31,.12)}
+
+.checks{list-style:none;margin:8px 0;padding:0}
+.checks li{border-top:1px solid var(--line)}
+.checks li:last-child{border-bottom:1px solid var(--line)}
+.ck{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 4px;cursor:pointer;align-items:start}
+.ck input{appearance:none;width:22px;height:22px;border:1.5px solid #B9B2AA;border-radius:3px;margin:2px 0 0;display:grid;place-items:center;background:var(--card);cursor:pointer;transition:all .2s var(--ease)}
+.ck input:checked{background:var(--red);border-color:var(--red)}
+.ck input:checked:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ck span{font-size:15px}
+.ck:hover span{color:var(--red-deep)}
+
+.rank{list-style:none;margin:8px 0;padding:0}
+.rank li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.rank li:last-child{border-bottom:1px solid var(--line)}
+.rank select{appearance:none;width:56px;height:40px;border:1px solid var(--line);border-radius:4px;background:var(--card);font:500 20px/1 var(--serif);text-align:center;text-align-last:center;color:var(--red);cursor:pointer}
+.rank span{font-size:15px}
+
+/* направления */
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:12px 0 8px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px 24px 22px;display:flex;flex-direction:column;transition:border-color .3s,transform .5s var(--ease)}
+.dir.sel{border-color:var(--red)}
+.dir .L{font:400 64px/.8 var(--serif);color:var(--red)}
+.dir h4{font:600 28px/1.05 var(--serif);margin:14px 0 10px}
+.dir p{font-size:14.5px;margin:0 0 10px}
+.dir ul{margin:0 0 12px;padding-left:18px;font-size:14px;color:var(--muted)}
+.dir .bold{font-size:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.dir .bold b{color:var(--red);font-weight:600}
+.pick{display:flex;gap:8px;margin-top:16px}
+.pick button{flex:1}
+@media(max-width:900px){.dirs{grid-template-columns:1fr}}
+
+.btn,.pick button,.vote button{font:500 14px/1 var(--sans);padding:12px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:all .2s var(--ease)}
+.pick button:hover,.vote button:hover{border-color:var(--ink)}
+.pick button:active,.vote button:active,.btn:active{transform:scale(.97)}
+.pick button[aria-pressed=true],.vote button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pick button.no[aria-pressed=true],.vote button.no[aria-pressed=true]{background:transparent;color:var(--muted);border-color:#B9B2AA;text-decoration:line-through}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--red-deep);border-color:var(--red-deep)}
+.btn.ghost:hover{border-color:var(--ink)}
+
+/* референсы */
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.ref{padding:22px 0;border-top:1px solid var(--line)}
+.ref .rh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.ref h4{font:600 26px/1 var(--serif);margin:0}
+.ref a.u{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.ref a.u:hover{color:var(--red-deep);border-color:var(--red)}
+.ref .tag{font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);border:1px solid rgba(200,24,31,.35);padding:4px 7px;border-radius:2px;margin-left:auto}
+.ref p{margin:10px 0 0;font-size:15px}
+.ref p.look{color:var(--muted);font-size:14.5px}
+.ref p.look b{color:var(--ink);font-weight:600}
+.vote{display:flex;gap:8px;margin-top:14px}
+@media(max-width:800px){.refs{grid-template-columns:1fr}}
+.skip{margin-top:28px;padding:20px 22px;background:var(--card);border-left:2px solid var(--red);font-size:15px}
+.skip p{margin:0 0 8px}.skip p:last-child{margin:0}
+
+/* карта сайта */
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
+.map div{padding:18px 0;border-top:1px solid var(--line)}
+.map h4{font:600 24px/1 var(--serif);margin:0 0 8px}
+.map h4:before{content:"→ ";color:var(--red)}
+.map p{margin:0;font-size:14.5px}
+@media(max-width:800px){.map{grid-template-columns:1fr}}
+
+.plain{list-style:none;margin:8px 0;padding:0}
+.plain li{padding:12px 0 12px 26px;border-top:1px solid var(--line);position:relative;font-size:15px}
+.plain li:before{content:"";position:absolute;left:4px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.plain li b{font-weight:600}
+
+/* финал */
+.final{padding:96px 0 120px;border-top:1px solid var(--line)}
+.final h2{font:500 clamp(40px,6vw,72px)/1 var(--serif);margin:0 0 16px}
+.final p{max-width:620px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
+.note{font-size:13px;color:var(--muted);max-width:640px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;z-index:60;transition:all .35s var(--ease);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.steps{list-style:none;padding:0;margin:24px 0 0;counter-reset:st}
+.steps li{counter-increment:st;padding:14px 0 14px 52px;border-top:1px solid var(--line);position:relative}
+.steps li:before{content:counter(st);position:absolute;left:0;top:8px;font:400 34px/1 var(--serif);color:var(--red)}
+footer{padding:40px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer b{font:500 20px/1 var(--serif);color:var(--ink);display:block;margin-bottom:6px}
+
+/* появление: включается, только если скрипт загрузился */
+.js .rv{opacity:0;transform:translateY(32px)}
+@media (prefers-reduced-motion: reduce){.js .rv{opacity:1;transform:none}.quote .w{opacity:1}html{scroll-behavior:auto}}
+@media print{.top,.bar,.actions,.pick,.vote,.toast{display:none}.js .rv{opacity:1;transform:none}.quote{background:none;color:var(--ink)}.quote .w{opacity:1}section.s{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><i id="progress"></i></div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mark">Бриф · <b>Все свои</b></div>
+    <nav aria-label="Разделы">
+      <a href="#s1">Портрет</a><a href="#s4">Идея</a><a href="#s5">Референсы</a><a href="#s9">Материалы</a><a href="#s10">Вопросы</a><a href="#final">Отправить</a>
+    </nav>
+    <div class="status" id="status" role="status" aria-live="polite"><span class="dot"></span><span id="statusText">Ответы сохраняются сами</span></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Бриф на сайт · 07.12.2026</div>
+    <h1><span class="l"><span>Арина</span></span><span class="l"><span><em>Камбарова</em></span></span></h1>
+    <p class="lead">галерея «Все свои», журнал и всё, что будет дальше</p>
+    <div class="meta"><span>Готовность: <b id="pct">0%</b></span><span>Время: <b>около 30 минут</b>, можно частями</span><span>Подготовила: <b>Александра Булгакова</b></span></div>
+    <div class="stamp" aria-hidden="true"><div><b>15</b>лет журналу</div></div>
+  </div>
+
+  <div class="intro rv">
+    <div>
+      <p>Арина, здравствуйте! Это бриф на ваш сайт. Мы прочитали канал журнала за два года, юбилейный номер и всё, что вы рассказываете о себе, и постарались понять, каким должен быть сайт именно у вас: не шаблон галереи и не очередная «листалка», а место, где видно ваш характер, вкус и масштаб.</p>
+      <p>Сайт соберём с нуля, сами, без конструкторов и готовых шаблонов. От вас нужны ответы, материалы и ваш взгляд.</p>
+    </div>
+    <ol class="how">
+      <li>Пишите прямо на этой странице. Всё сохраняется само, можно закрыть и вернуться.</li>
+      <li>Можно частями. Чего не знаете, пропускайте: обсудим на встрече.</li>
+      <li>Самое важное для старта: разделы 01, 03, 09 и 10.</li>
+      <li>В конце нажмите «Отправить Александре».</li>
+    </ol>
+  </div>
+</div>
+
+<!-- 01 -->
+<section class="s" id="s1"><div class="wrap">
+  <div class="sh rv"><div class="n">01</div><div><h2>Как мы вас прочитали</h2><p>Проверьте, пожалуйста: всё ли мы поняли верно? Сайт будет строиться от этого.</p></div></div>
+  <div class="body">
+    <div class="traits">
+      <div class="trait rv"><h4><i>i</i>Интегратор</h4><p>Журналист, медик по образованию, пиарщик театра, создатель крупной сети наружной рекламы, главный редактор «Все свои» с 2011 года, а теперь галерист и куратор.</p></div>
+      <div class="trait rv"><h4><i>ii</i>Экосистема, а не компания</h4><p>Ваша формула: тело (медицина и здоровье), разум (нейропродвижение, «ИИ: ЧАВО», истории о компаниях), душа (галерея и художники), нервная система (журнал и связи). Главное в ней: люди.</p></div>
+      <div class="trait rv"><h4><i>iii</i>Против шаблона</h4><p>«Будем делать как все: проиграем». Не покупали подписчиков, не гонитесь за шумом, копировщиков называете «мартышками». Для вас важна разница между настоящим и фейком.</p></div>
+      <div class="trait rv"><h4><i>iv</i>Человек материального</h4><p>Бумага, холст, печать, вещь, которую можно потрогать. И при этом первой в регионе делаете интерактивный журнал с видео по QR-кодам и школу по ИИ.</p></div>
+      <div class="trait rv"><h4><i>v</i>Запускаете людей</h4><p>Журнал «сам выбирает героев», вы проводник. Рубрика стала каналом и подкастом, студенты Суриковского института впервые написали картины по заказу бизнеса.</p></div>
+      <div class="trait rv"><h4><i>vi</i>Своё и русское</h4><p>Соцзаказ и советский плакат как культурный код, переосмысленный для современного бизнеса; русский язык в публичном пространстве.</p></div>
+      <div class="trait rv"><h4><i>vii</i>Голос</h4><p>Тёплый, ироничный, с историями от первого лица, метафорами полёта и космоса, цитатами классиков. Реклама у вас читается как рассказ.</p></div>
+      <div class="trait rv"><h4><i>viii</i>Знаки вкуса</h4><p>Фирменный алый, глянец, живопись и графика, Боттичелли и прерафаэлиты, «Криминальное чтиво», Формула-1, Венеция, птицы, книги стопкой у кровати.</p></div>
+    </div>
+    <div class="q rv"><label for="q1_1"><b>1.1</b>Что здесь неверно или упущено? Чего про вас никто не знает, но это важно для сайта?</label><textarea id="q1_1" data-k="q1_1" placeholder="Ваши поправки"></textarea></div>
+  </div>
+</div></section>
+
+<section class="quote" aria-label="Цитата"><div class="wrap">
+  <p id="quote">Я не расфокусирована. Я просто вижу картину целиком.</p>
+  <cite>Арина Камбарова · из канала журнала</cite>
+</div></section>
+
+<!-- 02 -->
+<section class="s" id="s2"><div class="wrap">
+  <div class="sh rv"><div class="n">02</div><div><h2>Зачем сайт</h2><p>Расставьте цифры от 1 (самое важное). Лишнее можно оставить без цифры, недостающее допишите ниже.</p></div></div>
+  <div class="body">
+    <ol class="rank rv" id="rank">
+      <li><select data-k="g1" aria-label="Место"></select><span><b>Дом всей экосистемы «Все свои»</b> и вас лично: одна площадка вместо разрозненных Telegram, ВК и чужих сервисов. Сейчас newvs.ru пустой, а электронные номера лежат на трёх разных сервисах-листалках.</span></li>
+      <li><select data-k="g2" aria-label="Место"></select><span><b>Галерея:</b> показывать экспозиции и работы, рассказывать истории картин, продавать или передавать работы, принимать заказы «картина о вашем бизнесе».</span></li>
+      <li><select data-k="g3" aria-label="Место"></select><span><b>Электронный журнал:</b> свежий номер и архив за 15 лет, удобное чтение с телефона, видео внутри, новая аудитория (новогодний онлайн-выпуск дал +50% читателей).</span></li>
+      <li><select data-k="g4" aria-label="Место"></select><span><b>Продажи журнала:</b> обложки, рубрики, рекламные модули, медиакит, бронь онлайн.</span></li>
+      <li><select data-k="g5" aria-label="Место"></select><span><b>Опора, которую не отключат:</b> своя площадка, не зависящая от блокировок мессенджеров. Ваш «незыблемый фундамент издания».</span></li>
+      <li><select data-k="g6" aria-label="Место"></select><span><b>Рост:</b> новые проекты (книги, выставка плакатов, арт-резиденция, курсы) добавляются без переделки сайта.</span></li>
+    </ol>
+    <div class="q rv"><label for="q2_1"><b>2.1</b>Другие задачи сайта</label><textarea class="sm" id="q2_1" data-k="q2_1" placeholder="Если что-то упустили"></textarea></div>
+  </div>
+</div></section>
+
+<!-- 03 -->
+<section class="s tint" id="s3"><div class="wrap">
+  <div class="sh rv"><div class="n">03</div><div><h2>Кто приходит на сайт</h2><p>Отметьте, кто для вас главный.</p></div></div>
+  <div class="body">
+    <ul class="checks rv">
+      <li><label class="ck"><input type="checkbox" data-k="a1"><span><b>Предприниматели:</b> будущие герои обложек и рекламодатели. Действие: забронировать формат, заказать картину о бизнесе.</span></label></li>
+      <li><label class="ck"><input type="checkbox" data-k="a2"><span><b>Ценители искусства и покупатели:</b> прийти на выставку, купить работу.</span></label></li>
+      <li><label class="ck"><input type="checkbox" data-k="a3"><span><b>Художники и студенты:</b> войти в арт-резиденцию, предложить проект.</span></label></li>
+      <li><label class="ck"><input type="checkbox" data-k="a4"><span><b>Читатели:</b> жители Ногинска, Электростали, дачники Восточного Подмосковья. Прочитать номер, найти, где взять журнал, получить подарки партнёров.</span></label></li>
+      <li><label class="ck"><input type="checkbox" data-k="a5"><span><b>Партнёры, СМИ, власть, фонды:</b> понять масштаб, связаться, поддержать проект.</span></label></li>
+    </ul>
+    <div class="q rv"><label for="q3_1"><b>3.1</b>Если бы человек мог сделать на сайте только одно действие, какое?</label><textarea class="sm" id="q3_1" data-k="q3_1"></textarea></div>
+  </div>
+</div></section>
+
+<!-- 04 -->
+<section class="s" id="s4"><div class="wrap">
+  <div class="sh rv"><div class="n">04</div><div><h2>Идея сайта: три направления</h2><p>Это не макеты, а три разных способа рассказать о вас. По вашему ответу мы соберём 2–3 живых варианта первого экрана, переключаемых одной кнопкой, и вы выберете уже глазами.</p></div></div>
+  <div class="dirs">
+    <article class="dir rv" data-dir="A">
+      <div class="L">А</div><h4>Живой организм</h4>
+      <p>Разделы не «Журнал / Галерея / Контакты», а Тело, Разум, Душа, Нервная система, и в центре люди. Сразу видно: вы не одно издание, а целый мир.</p>
+      <ul><li>Фрагменты (страницы журнала, мазки картин, строки книг, лица героев) при прокрутке собираются в одну картину.</li><li>Разделы связаны тонкими линиями, как нервы.</li></ul>
+      <p class="bold"><b>Смелый момент:</b> ваша фраза «Я просто вижу картину целиком» буквально становится картиной на первом экране.</p>
+      <div class="pick"><button type="button" data-k="dA" data-v="yes" aria-pressed="false">Близко</button><button type="button" class="no" data-k="dA" data-v="no" aria-pressed="false">Не моё</button></div>
+    </article>
+    <article class="dir rv" data-dir="B">
+      <div class="L">Б</div><h4>Бумага и холст</h4>
+      <p>Сайт, который хочется потрогать: фактура мелованной бумаги, холста, типографской краски. Ваш аргумент «бумага надёжнее интернета», превращённый в сайт.</p>
+      <ul><li>Номер открывается как вещь: обложка, разворот, шелест по желанию.</li><li>Работы крупно, подписи как этикетка в музее, история и провенанс.</li></ul>
+      <p class="bold"><b>Смелый момент:</b> страница журнала о компании на глазах превращается в холст, написанный об этой компании.</p>
+      <div class="pick"><button type="button" data-k="dB" data-v="yes" aria-pressed="false">Близко</button><button type="button" class="no" data-k="dB" data-v="no" aria-pressed="false">Не моё</button></div>
+    </article>
+    <article class="dir rv" data-dir="C">
+      <div class="L">В</div><h4>Соцзаказ XXI века</h4>
+      <p>Смелый журнальный язык на основе советского плаката и выставочного каталога, по-современному: алый, крупное слово, коллаж, асимметрия.</p>
+      <ul><li>Каждый проект и каждая компания-участник как плакат-манифест.</li><li>Позже: экспозиция вашего архива советских плакатов.</li></ul>
+      <p class="bold"><b>Смелый момент:</b> огромное слово во весь экран «печатается» слоями при прокрутке, как плакат в типографии.</p>
+      <div class="pick"><button type="button" data-k="dC" data-v="yes" aria-pressed="false">Близко</button><button type="button" class="no" data-k="dC" data-v="no" aria-pressed="false">Не моё</button></div>
+    </article>
+  </div>
+  <div class="body"><div class="q rv"><label for="q4_1"><b>4.1</b>Что в направлениях особенно нравится, а что точно нет? Может, смешать?</label><textarea id="q4_1" data-k="q4_1"></textarea></div></div>
+</div></section>
+
+<!-- 05 -->
+<section class="s blush" id="s5"><div class="wrap">
+  <div class="sh rv"><div class="n">05</div><div><h2>Референсы: что предлагаем посмотреть</h2><p>Из подборки сильнейших сайтов мира (самые посещаемые, лучшие по дизайну и технике, ведущие галереи) мы оставили те, что перекликаются с вами. Копировать не будем, берём приёмы. Откройте и отметьте.</p></div></div>
+  <h3 class="rv">Галереи</h3>
+  <div class="refs" id="refs1"></div>
+  <h3 class="rv">Не галереи, но с нужными приёмами</h3>
+  <div class="refs" id="refs2"></div>
+  <div class="skip rv">
+    <p><b>Что из подборки не предлагаем.</b></p>
+    <p>White Cube, Green Art Gallery, Leila Heller: строгий белый минимализм. Хорош для больших международных галерей, но ваше тепло, голос и истории в холодной сетке потеряются.</p>
+    <p>Booking, Т-Банк, Emirates: сильны в продажах и удобстве, но их язык про сервис, а не про искусство. Полезное оттуда (простые формы) уже учтено.</p>
+  </div>
+  <div class="body" style="margin-top:12px"><div class="q rv"><label for="q5_1"><b>5.1</b>Что в этих сайтах нравится, а что раздражает? Свои примеры тоже сюда.</label><textarea id="q5_1" data-k="q5_1" placeholder="Можно просто ссылки и пару слов"></textarea></div></div>
+</div></section>
+
+<!-- 06 -->
+<section class="s" id="s6"><div class="wrap">
+  <div class="sh rv"><div class="n">06</div><div><h2>Предварительная карта сайта</h2><p>Черновик. Названия разделов будут на русском и вашим языком.</p></div></div>
+  <div class="map">
+    <div class="rv"><h4>Главная</h4><p>Кто вы, что сейчас происходит (текущая выставка, свежий номер), вход во все миры.</p></div>
+    <div class="rv"><h4>Галерея</h4><p>Текущая экспозиция, прошедшие выставки, работы, художники, арт-резиденция «Все свои», «Заказать картину о бизнесе».</p></div>
+    <div class="rv"><h4>Журнал</h4><p>Свежий номер, архив с 2011 года, читать онлайн, рубрики, герои обложек, медиакит и бронь, карта мест, где взять журнал.</p></div>
+    <div class="rv"><h4>Проекты</h4><p>«Художники - бизнесу», книги о компаниях («Код Баюн»), «ИИ: ЧАВО», аукцион «Живые классики», будущая выставка плакатов. У каждого проекта может быть своё лицо.</p></div>
+    <div class="rv"><h4>Арина</h4><p>Путь, взгляды, колонка с текстами (как ваши #мысливслух и #читаякниги), СМИ о вас.</p></div>
+    <div class="rv"><h4>Контакты</h4><p>Связаться, приехать в галерею, подписаться на новости.</p></div>
+  </div>
+  <div class="body"><div class="q rv"><label for="q6_1"><b>6.1</b>Что добавить, убрать, переименовать?</label><textarea class="sm" id="q6_1" data-k="q6_1"></textarea></div></div>
+</div></section>
+
+<!-- 07 -->
+<section class="s tint" id="s7"><div class="wrap">
+  <div class="sh rv"><div class="n">07</div><div><h2>Галерея</h2><p>Что показываем по каждой работе.</p></div></div>
+  <div class="body">
+    <ul class="plain rv">
+      <li>название, автор, год, техника, размер (например: «Сад богини Флоры», Ульяна Рябова, холст, масло, 82×52 см);</li>
+      <li>история создания: о ком работа, что художник увидел в компании;</li>
+      <li>связь с журналом: статья о компании и картина рядом;</li>
+      <li>провенанс (документ Союза художников), где работа сейчас;</li>
+      <li>фото работы крупно, детали, фото в интерьере у владельца;</li>
+      <li>статус: в экспозиции, продаётся, передана владельцу, цена по запросу.</li>
+    </ul>
+    <div class="q rv"><label for="q7_1"><b>7.1</b>Продаёте ли работы через сайт? Показывать цены или «по запросу»?</label><textarea class="sm" id="q7_1" data-k="q7_1"></textarea></div>
+    <div class="q rv"><label for="q7_2"><b>7.2</b>Нужны ли отдельные страницы художников? Есть ли от художников согласие на публикацию изображений?</label><textarea class="sm" id="q7_2" data-k="q7_2"></textarea></div>
+    <div class="q rv"><label for="q7_3"><b>7.3</b>Хотите ли виртуальный зал (пройтись по выставке на экране) или достаточно красивой экспозиции?</label><textarea class="sm" id="q7_3" data-k="q7_3"></textarea></div>
+  </div>
+</div></section>
+
+<!-- 08 -->
+<section class="s" id="s8"><div class="wrap">
+  <div class="sh rv"><div class="n">08</div><div><h2>Электронный журнал</h2><p>Вместо чужих листалок со сторонней рекламой: свой просмотрщик на вашем сайте.</p></div></div>
+  <div class="body">
+    <ul class="plain rv">
+      <li>листать номер как журнал, удобно и с телефона;</li>
+      <li>каждая статья ещё и обычным текстом: её находят Яндекс, Алиса, ChatGPT и цитируют (заодно витрина вашей услуги нейропродвижения);</li>
+      <li>видео по QR-кодам открываются прямо внутри номера;</li>
+      <li>рекламные страницы кликабельны, партнёр видит, сколько людей его посмотрели: сильный аргумент при продаже рекламы;</li>
+      <li>архив всех номеров с поиском по героям, компаниям, рубрикам;</li>
+      <li>подписка на новый номер (почта, ВК, Telegram).</li>
+    </ul>
+    <div class="q rv"><label for="q8_1"><b>8.1</b>Есть ли PDF всех номеров с 2011 года? Если нет, с какого года есть?</label><textarea class="sm" id="q8_1" data-k="q8_1"></textarea></div>
+    <div class="q rv"><label for="q8_2"><b>8.2</b>Журнал на сайте бесплатный для всех или часть закрыть (например, только для подписчиков)?</label><textarea class="sm" id="q8_2" data-k="q8_2"></textarea></div>
+  </div>
+</div></section>
+
+<!-- 09 -->
+<section class="s tint" id="s9"><div class="wrap">
+  <div class="sh rv"><div class="n">09</div><div><h2>Что нужно от вас</h2><p>Отмечайте, что уже есть или отправили. Файлы удобнее всего прислать Александре в Telegram или ссылкой на Яндекс Диск.</p></div></div>
+  <div class="body">
+    <h3 class="rv">Материалы</h3>
+    <ul class="checks rv">
+      <li><label class="ck"><input type="checkbox" data-k="m1"><span>логотипы журнала и галереи в исходном виде (лучше векторные: AI, SVG, PDF), включая обновлённый логотип 2025 года</span></label></li>
+      <li><label class="ck"><input type="checkbox" data-k="m2"><span>фирменный алый: код цвета или эталон из типографии; шрифты журнала, если есть</span></label></li>
+      <li><label class="ck"><input type="checkbox" data-k="m3"><span>PDF номеров (сколько есть) и медиакит с ценами 2026</span></label></li>
+      <li><label class="ck"><input type="checkbox" data-k="m4"><span>фото работ в хорошем качестве и данные по каждой (см. раздел 07)</span></label></li>
+      <li><label class="ck"><input type="checkbox" data-k="m5"><span>фото выставки и вернисажа 16.11.2026, Дома художника, процесса работы художников</span></label></li>
+      <li><label class="ck"><input type="checkbox" data-k="m6"><span>ваши профессиональные портреты и фото «за работой»</span></label></li>
+      <li><label class="ck"><input type="checkbox" data-k="m7"><span>тексты о журнале, галерее и о себе (можно голосовым, мы расшифруем и вернём на правку)</span></label></li>
+      <li><label class="ck"><input type="checkbox" data-k="m8"><span>отзывы партнёров и героев обложек, публикации о вас в СМИ</span></label></li>
+      <li><label class="ck"><input type="checkbox" data-k="m9"><span>доступ к домену newvs.ru: у кого он зарегистрирован (или решим вместе, нужен ли новый домен для галереи)</span></label></li>
+    </ul>
+    <h3 class="rv">Ваши референсы</h3>
+    <div class="q rv"><label for="r1"><b>9.1</b>3–5 сайтов, которые нравятся, и одной фразой чем</label><textarea id="r1" data-k="r1" placeholder="Цвет, шрифт, подача, настроение"></textarea></div>
+    <div class="q rv"><label for="r2"><b>9.2</b>2–3 сайта, которые не нравятся, и чем</label><textarea class="sm" id="r2" data-k="r2"></textarea></div>
+    <div class="q rv"><label for="r3"><b>9.3</b>Журналы, книги, каталоги, музеи, кино, чьё оформление вам близко</label><textarea class="sm" id="r3" data-k="r3" placeholder="Можно фото с телефона прислать отдельно"></textarea></div>
+    <div class="q rv"><label for="r4"><b>9.4</b>Три слова: что человек должен почувствовать на вашем сайте</label><textarea class="sm" id="r4" data-k="r4"></textarea></div>
+    <div class="q rv"><label for="r5"><b>9.5</b>Три слова: каким сайт быть не должен</label><textarea class="sm" id="r5" data-k="r5"></textarea></div>
+  </div>
+</div></section>
+
+<!-- 10 -->
+<section class="s" id="s10"><div class="wrap">
+  <div class="sh rv"><div class="n">10</div><div><h2>Вопросы</h2><p>Коротко, как пишется. Голосом тоже можно: просто перешлите Александре.</p></div></div>
+  <div class="body">
+    <div class="q rv"><label for="v1"><b>10.1</b>Чей это сайт в первую очередь: ваш личный (Арина Камбарова, автор и куратор) или бренда «Все свои»? Какой адрес и название?</label><textarea class="sm" id="v1" data-k="v1"></textarea></div>
+    <div class="q rv"><label for="v2"><b>10.2</b>Галерея и журнал на сайте равны или одно главное?</label><textarea class="sm" id="v2" data-k="v2"></textarea></div>
+    <div class="q rv"><label for="v3"><b>10.3</b>Какие проекты точно будут в 2027 году? Что из задуманного хочется показать уже сейчас?</label><textarea class="sm" id="v3" data-k="v3"></textarea></div>
+    <div class="q rv"><label for="v4"><b>10.4</b>Алый остаётся главным цветом сайта, или у галереи будет свой цвет и характер?</label><textarea class="sm" id="v4" data-k="v4"></textarea></div>
+    <div class="q rv"><label for="v5"><b>10.5</b>Нужна ли английская версия (для художников, коллекционеров, иностранных партнёров) или только русский?</label><textarea class="sm" id="v5" data-k="v5"></textarea></div>
+    <div class="q rv"><label for="v6"><b>10.6</b>Кто будет обновлять сайт: вы сами, помощник, команда? Как часто?</label><textarea class="sm" id="v6" data-k="v6"></textarea></div>
+    <div class="q rv"><label for="v7"><b>10.7</b>Тексты на сайте пишете вы, или мы готовим вашим голосом, а вы правите?</label><textarea class="sm" id="v7" data-k="v7"></textarea></div>
+    <div class="q rv"><label for="v8"><b>10.8</b>К какой дате или событию сайт должен заработать?</label><textarea class="sm" id="v8" data-k="v8"></textarea></div>
+    <div class="q rv"><label for="v9"><b>10.9</b>Что раздражает на сайтах других галерей и журналов?</label><textarea class="sm" id="v9" data-k="v9"></textarea></div>
+    <div class="q rv"><label for="v10"><b>10.10</b>Звук на сайте (шелест страниц, музыка в галерее): за или против?</label><textarea class="sm" id="v10" data-k="v10"></textarea></div>
+    <div class="q rv"><label for="v11"><b>10.11</b>Есть ли то, что нельзя показывать или упоминать?</label><textarea class="sm" id="v11" data-k="v11"></textarea></div>
+  </div>
+</div></section>
+
+<!-- 11 -->
+<section class="s tint" id="s11"><div class="wrap">
+  <div class="sh rv"><div class="n">11</div><div><h2>Как сделаем технически</h2><p>Коротко и без терминов.</p></div></div>
+  <div class="body">
+    <ul class="plain rv">
+      <li><b>С нуля, без шаблона и конструктора.</b> Код наш, сайт ваш, никакой привязки к платным конструкторам.</li>
+      <li><b>Быстрый.</b> Открывается за секунды даже на телефоне со слабым интернетом.</li>
+      <li><b>Вы управляете сами.</b> Простая панель: добавить номер, картину, выставку, новость или проект без программиста.</li>
+      <li><b>Находят поисковики и нейросети.</b> Каждая статья и работа в виде текста и с правильной разметкой.</li>
+      <li><b>Всё по-русски и по закону.</b> Хостинг в России, согласие на обработку данных в формах (152-ФЗ), Яндекс Метрика.</li>
+      <li><b>Формы:</b> бронь обложки и рекламы, заявка на картину о бизнесе, покупка работы, подписка на номер.</li>
+      <li><b>Движение спокойное и дорогое.</b> Анимации мягкие, сайт полностью читается и без них.</li>
+      <li><b>Растёт вместе с вами.</b> Новые проекты подключаются как новые разделы, не ломая старое.</li>
+    </ul>
+    <h3 class="rv">Что дальше</h3>
+    <ol class="steps rv">
+      <li>Вы отвечаете на бриф и присылаете материалы (можно частями).</li>
+      <li>Мы делаем 2–3 варианта первого экрана с переключателем, вы выбираете глазами.</li>
+      <li>Собираем сайт по блокам и показываем по ходу, а не в конце.</li>
+      <li>Переносим номера и работы, учим пользоваться панелью.</li>
+      <li>Запуск, проверка на телефонах, подключение поиска и аналитики.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="final" id="final"><div class="wrap">
+  <h2 class="rv">Готово? Отправьте <em style="color:var(--red)">Александре</em></h2>
+  <p class="rv">Заполнено: <b id="pct2" style="color:var(--ink)">0%</b>. Отправлять можно и неполный бриф, а потом дополнить.</p>
+  <div class="actions rv">
+    <button type="button" class="btn red" id="send">Отправить Александре</button>
+    <button type="button" class="btn ghost" id="download">Скачать ответы файлом</button>
+    <button type="button" class="btn ghost" id="copy">Скопировать текстом</button>
+  </div>
+  <p class="note rv">«Отправить» копирует ваши ответы и открывает чат с Александрой в Telegram: останется вставить и нажать «Отправить». Если Telegram не открывается, скачайте файл и пришлите его любым удобным способом.</p>
+  <p class="note rv">Ответы хранятся только в этом браузере на этом устройстве и никуда не уходят, пока вы их не отправите. Открываете с другого телефона или компьютера: там ответов не будет. <button type="button" id="reset" style="all:unset;color:var(--red-deep);cursor:pointer;text-decoration:underline">Очистить ответы</button></p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><b>Александра Булгакова</b>Telegram @aleksandra_bulgakova · бриф подготовлен 07.12.2026</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+document.documentElement.classList.add("js");
+const KEY = "brif-arina-kambarova-v1";
+const TG = "https://t.me/aleksandra_bulgakova";
+
+const REFS1 = [
+ ["Gagosian","gagosian.com","Б","Галерея и журнал под одной крышей: у них на сайте свой журнал Gagosian Quarterly. Ближе всего к вашей связке «журнал и галерея».","как выставки и статьи живут рядом, тишина, работы крупно."],
+ ["Hauser & Wirth","hauserwirth.com","А","Галерея как экосистема: выставочные пространства, своё издательство, образовательные программы, рассказы о местах.","как много проектов собраны в одну понятную систему; как место (у вас Дом художника) становится точкой притяжения."],
+ ["Perrotin","perrotin.com","Б, В","Тёплая, живая подача без музейного холода, чувствуется характер.","тон, живость, книги и издания. По духу ближе всего к вашему голосу."],
+ ["David Zwirner","davidzwirner.com","Галерея","Сильнейший пример продажи искусства онлайн: онлайн-залы, карточка работы, запрос цены.","как устроить показ и продажу картин на вашем сайте."],
+ ["Pace","pacegallery.com","Б","Видео и технологии рядом с классическим искусством.","как видео встроено в выставки. У вас уже есть видео по QR-кодам в журнале: на сайте они оживут так же."],
+ ["Триумф","triumph-gallery.ru","Все","Российская галерея: русский язык, наш контекст.","как разделы и подписи звучат по-русски, без «иностранщины»."],
+ ["Artsy","artsy.net","Галерея","Самая посещаемая площадка искусства. Берём не стиль, а устройство.","какие данные показывать в карточке работы, поиск по художнику, технике, цене."]
+];
+const REFS2 = [
+ ["Apple","apple.com","Б","Подача «одна мысль на экран», вещь крупно и с достоинством.","так можно показать каждый номер журнала и каждую выставку, как событие."],
+ ["Igloo Inc.","igloo.inc","А","«Сайт года» Awwwards 2024, целый 3D-мир.","идею «мир собирается при прокрутке» для направления А. Холодную технологичную эстетику не берём."],
+ ["Sky Lagoon","skylagoon.com","А, Б","Атмосфера и путь гостя шаг за шагом (их ритуал из семи шагов).","приём «путь»: история «Художники - бизнесу» от визита художника на предприятие до картины на стене."],
+ ["Airbnb","airbnb.com","Журнал","Самое простое бронирование с календарём.","образец для «Календаря свободных обложек» и брони рекламы в пару нажатий."],
+ ["Stripe","stripe.com","Техника","Эталон технической части: скорость, аккуратность, ясные тексты, плавное движение.","уровень качества, к которому стремимся «под капотом»."],
+ ["Яндекс, Google","ya.ru","Журнал","Скорость и поиск.","поиск по архиву журнала за 15 лет: набрал фамилию героя или компанию и сразу нашёл."]
+];
+function el(tag, cls, text){const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
+function renderRefs(list, id){
+  const box=document.getElementById(id);
+  list.forEach((r,i)=>{
+    const k="ref_"+id+"_"+i;
+    const d=el("div","ref rv");
+    const h=el("div","rh"); h.append(el("h4",null,r[0]));
+    const a=el("a","u",r[1]); a.href="https://"+(r[1].startsWith("ya.ru")?"ya.ru":r[1]); a.target="_blank"; a.rel="noopener"; h.append(a);
+    h.append(el("span","tag",r[2])); d.append(h);
+    d.append(el("p",null,r[3]));
+    const lk=el("p","look"); const b=el("b",null,"Смотреть: "); lk.append(b, document.createTextNode(r[4])); d.append(lk);
+    const v=el("div","vote");
+    [["yes","Нравится"],["no","Не моё"]].forEach(([val,t])=>{const btn=el("button",val==="no"?"no":"",t); btn.type="button"; btn.dataset.k=k; btn.dataset.v=val; btn.dataset.label=r[0]; btn.setAttribute("aria-pressed","false"); v.append(btn);});
+    d.append(v); box.append(d);
+  });
+}
+renderRefs(REFS1,"refs1"); renderRefs(REFS2,"refs2");
+
+// места в рейтинге
+document.querySelectorAll("#rank select").forEach(s=>{s.append(new Option("·",""));for(let i=1;i<=6;i++)s.append(new Option(String(i),String(i)));});
+
+// хранение
+let data={}; try{data=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){data={}}
+const statusEl=document.getElementById("status"), statusText=document.getElementById("statusText");
+let canStore=true; try{localStorage.setItem(KEY+"_t","1");localStorage.removeItem(KEY+"_t")}catch(e){canStore=false}
+function hhmm(d){return d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}
+let timer=null;
+function save(){
+  statusEl.className="status busy"; statusText.textContent="Сохраняю…";
+  clearTimeout(timer);
+  timer=setTimeout(()=>{
+    data._saved=new Date().toISOString();
+    try{localStorage.setItem(KEY,JSON.stringify(data)); statusEl.className="status ok"; statusText.textContent="Сохранено в "+hhmm(new Date());}
+    catch(e){statusEl.className="status"; statusText.textContent="Не сохраняется: скачайте ответы файлом";}
+    progress();
+  },350);
+}
+function fill(){
+  document.querySelectorAll("textarea[data-k]").forEach(t=>{if(data[t.dataset.k]) t.value=data[t.dataset.k]; autosize(t);});
+  document.querySelectorAll("input[type=checkbox][data-k]").forEach(c=>{c.checked=!!data[c.dataset.k]});
+  document.querySelectorAll("select[data-k]").forEach(s=>{s.value=data[s.dataset.k]||""});
+  document.querySelectorAll("button[data-k]").forEach(b=>{b.setAttribute("aria-pressed", String(data[b.dataset.k]===b.dataset.v))});
+  markDirs();
+  if(data._saved){statusEl.className="status ok"; statusText.textContent="Сохранено "+new Date(data._saved).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});}
+  else if(!canStore){statusText.textContent="Браузер не даёт сохранять: скачайте ответы файлом";}
+  progress();
+}
+function autosize(t){t.style.height="auto"; t.style.height=Math.max(t.classList.contains("sm")?56:96, t.scrollHeight+2)+"px";}
+function markDirs(){document.querySelectorAll(".dir").forEach(d=>{d.classList.toggle("sel", data["d"+d.dataset.dir]==="yes")})}
+document.addEventListener("input",e=>{
+  const t=e.target; if(!t.dataset||!t.dataset.k) return;
+  if(t.type==="checkbox") data[t.dataset.k]=t.checked; else data[t.dataset.k]=t.value;
+  if(t.tagName==="TEXTAREA") autosize(t);
+  save();
+});
+document.addEventListener("change",e=>{if(e.target.tagName==="SELECT"&&e.target.dataset.k){data[e.target.dataset.k]=e.target.value;save();}});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-k]"); if(!b) return;
+  const k=b.dataset.k, v=b.dataset.v;
+  data[k]= data[k]===v ? "" : v;
+  document.querySelectorAll(`button[data-k="${k}"]`).forEach(x=>x.setAttribute("aria-pressed",String(data[k]===x.dataset.v)));
+  markDirs(); save();
+});
+
+// готовность
+function progress(){
+  const fields=[...document.querySelectorAll("textarea[data-k]")];
+  const groups=["g","a","d","ref","m"];
+  let done=fields.filter(t=>(data[t.dataset.k]||"").trim()).length, total=fields.length;
+  total+=5;
+  if(Object.keys(data).some(k=>/^g\d/.test(k)&&data[k])) done++;
+  if(Object.keys(data).some(k=>/^a\d/.test(k)&&data[k])) done++;
+  if(Object.keys(data).some(k=>/^d[ABC]$/.test(k)&&data[k])) done++;
+  if(Object.keys(data).some(k=>/^ref_/.test(k)&&data[k])) done++;
+  if(Object.keys(data).some(k=>/^m\d/.test(k)&&data[k])) done++;
+  const p=Math.round(done/total*100)+"%";
+  document.getElementById("pct").textContent=p; document.getElementById("pct2").textContent=p;
+}
+
+// текст ответов
+function textOf(node){return node.textContent.replace(/\s+/g," ").trim()}
+function compose(){
+  const out=["БРИФ НА САЙТ · АРИНА КАМБАРОВА","Ответы от "+new Date().toLocaleString("ru-RU"),""];
+  document.querySelectorAll("section.s").forEach(sec=>{
+    const h=sec.querySelector(".sh h2"), n=sec.querySelector(".sh .n"); if(!h) return;
+    const lines=[];
+    const ranked=[];
+    sec.querySelectorAll("#rank li").forEach(li=>{const s=li.querySelector("select"); if(data[s.dataset.k]) ranked.push([+data[s.dataset.k], "Место "+data[s.dataset.k]+": "+textOf(li.querySelector("span b")).replace(/:$/,"")]);});
+    ranked.sort((a,b)=>a[0]-b[0]).forEach(r=>lines.push(r[1]));
+    sec.querySelectorAll(".dir").forEach(d=>{const v=data["d"+d.dataset.dir]; if(v) lines.push("Направление "+textOf(d.querySelector(".L"))+" «"+textOf(d.querySelector("h4"))+"»: "+(v==="yes"?"близко":"не моё"));});
+    sec.querySelectorAll(".vote button[aria-pressed=true]").forEach(b=>lines.push(b.dataset.label+": "+(b.dataset.v==="yes"?"нравится":"не моё")));
+    sec.querySelectorAll("input[type=checkbox][data-k]").forEach(c=>{if(c.checked) lines.push("[x] "+textOf(c.parentElement.querySelector("span")));});
+    sec.querySelectorAll(".q").forEach(q=>{const t=q.querySelector("textarea"); const v=(data[t.dataset.k]||"").trim(); if(v) lines.push(textOf(q.querySelector("label"))+"\n→ "+v);});
+    if(lines.length){out.push(n.textContent+". "+h.textContent.toUpperCase()); out.push(...lines); out.push("");}
+  });
+  if(out.length<=3) out.push("Пока ничего не заполнено.");
+  return out.join("\n");
+}
+function toast(m){const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),3200);}
+async function copy(text){
+  try{await navigator.clipboard.writeText(text); return true;}catch(e){
+    const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.append(ta); ta.select();
+    let ok=false; try{ok=document.execCommand("copy")}catch(_){}; ta.remove(); return ok;}
+}
+function download(){
+  const txt=compose();
+  const blob=new Blob(["﻿"+txt],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="Бриф_ответы_Арина_Камбарова.txt"; document.body.append(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+document.getElementById("copy").addEventListener("click",async()=>{toast(await copy(compose())?"Ответы скопированы":"Не удалось скопировать: скачайте файлом")});
+document.getElementById("download").addEventListener("click",()=>{download();toast("Файл с ответами скачан")});
+document.getElementById("send").addEventListener("click",async()=>{
+  const ok=await copy(compose());
+  toast(ok?"Ответы скопированы. Вставьте их в чат с Александрой":"Скачиваю файл: пришлите его Александре");
+  if(!ok) download();
+  setTimeout(()=>window.open(TG,"_blank","noopener"),900);
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  if(!confirm("Удалить все ответы на этом устройстве? Вернуть их будет нельзя.")) return;
+  data={}; try{localStorage.removeItem(KEY)}catch(e){} fill(); statusEl.className="status"; statusText.textContent="Ответы очищены";
+});
+fill();
+window.addEventListener("resize",()=>document.querySelectorAll("textarea").forEach(autosize));
+
+// полоса прокрутки
+const bar=document.getElementById("progress");
+addEventListener("scroll",()=>{const h=document.documentElement; bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";},{passive:true});
+
+// цитата по словам
+const q=document.getElementById("quote");
+q.innerHTML=q.textContent.split(" ").map((w,i)=>`<span class="w${/целиком|картину/.test(w)?" r":""}">${w}</span>`).join(" ");
+const words=[...q.querySelectorAll(".w")];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function lightWords(){
+  const r=q.getBoundingClientRect(), vh=innerHeight;
+  const t=Math.min(1,Math.max(0,(vh*0.85-r.top)/(vh*0.6)));
+  const n=Math.round(t*words.length); words.forEach((w,i)=>w.classList.toggle("on",i<n));
+}
+if(reduce) words.forEach(w=>w.classList.add("on")); else {addEventListener("scroll",lightWords,{passive:true}); lightWords();}
+</script>
+<script type="module">
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const show = () => document.querySelectorAll(".rv").forEach(e => { e.style.opacity = 1; e.style.transform = "none"; });
+if (reduce) show();
+else {
+  try {
+    const { animate, inView, stagger } = await import("https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm");
+    const ease = [0.22, 1, 0.36, 1];
+    animate(".hero h1 .l span", { y: ["105%", "0%"] }, { duration: 1.1, delay: stagger(0.12), ease });
+    animate(".hero .eyebrow, .hero .lead, .hero .meta", { opacity: [0, 1], y: [16, 0] }, { duration: 0.8, delay: stagger(0.1, { startDelay: 0.45 }), ease });
+    animate(".hero .stamp", { opacity: [0, 1], rotate: [-30, -12], scale: [0.8, 1] }, { duration: 1.2, delay: 0.9, ease });
+    inView(".rv", (e) => { animate(e, { opacity: 1, y: [32, 0] }, { duration: 0.7, ease }); }, { margin: "0px 0px -8% 0px" });
+  } catch (err) { show(); }
+}
+setTimeout(() => document.querySelectorAll(".rv").forEach(e => { if (getComputedStyle(e).opacity === "0" && e.getBoundingClientRect().top < innerHeight) { e.style.opacity = 1; e.style.transform = "none"; } }), 4000);
+</script>
+</body>
+</html>
