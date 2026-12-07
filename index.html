@@ -190,7 +190,25 @@ footer b{font:500 20px/1 var(--serif);color:var(--ink);display:block;margin-bott
 .js .rv{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.js .rv{opacity:1;transform:none}.quote .w{opacity:1}html{scroll-behavior:auto}}
-@media print{.top,.bar,.actions,.pick,.vote,.toast{display:none}.js .rv{opacity:1;transform:none}.quote{background:none;color:var(--ink)}.quote .w{opacity:1}section.s{break-inside:avoid-page}}
+@media print{
+@page{size:A4;margin:16mm 16mm}
+body{font-size:10pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{padding:0;max-width:none}
+.hero *{opacity:1!important;transform:none!important}.hero{min-height:0;padding:0 0 18px}.hero h1{font-size:64pt;margin-top:10px}.hero .lead{font-size:18pt;margin-top:10px}.hero .meta{margin-top:14px}.hero .stamp{display:none}
+.intro{padding:16px 0;gap:20px}.intro p,.how li{font-size:10pt}
+section.s{padding:22px 0 6px;background:none!important}
+.sh{grid-template-columns:60px 1fr;gap:12px;margin-bottom:10px}.sh .n{font-size:40pt}.sh h2{font-size:24pt;margin:2px 0 4px}.sh p{font-size:9.5pt}
+.body{margin-left:72px}
+.trait{padding:8px 0}.trait h4{font-size:15pt}.trait p,.ck span,.rank span,.plain li,.ref p,.map p,.dir p,.dir ul{font-size:9.5pt}
+.quote{padding:18px 0}.quote p{font-size:26pt}.quote .w.r{color:var(--red)}
+.q{margin:10px 0 4px;break-inside:avoid}.q label{font-size:10pt;margin-bottom:4px}textarea{min-height:44px!important;height:auto!important;padding:6px 8px;font-size:10pt}
+.ck{padding:6px 2px}.rank li{padding:6px 0}.plain li{padding:6px 0 6px 22px}.plain li:before{top:13px}
+.dirs{grid-template-columns:repeat(3,1fr);gap:10px}.dir{padding:12px;break-inside:avoid}.dir .L{font-size:36pt}.dir h4{font-size:17pt;margin:6px 0}
+.refs{gap:0 24px}.ref{padding:10px 0;break-inside:avoid}.ref h4{font-size:16pt}
+.map div{padding:8px 0}.map h4{font-size:15pt}
+h3{font-size:16pt;margin:14px 0 6px}.steps li{padding:6px 0 6px 40px}.steps li:before{font-size:22pt;top:2px}
+.final{padding:20px 0}.final h2{font-size:26pt}.note:last-of-type{display:none}footer{padding:14px 0}
+.top,.bar,.actions,.pick,.vote,.toast{display:none}.js .rv{opacity:1;transform:none}.quote{background:none;color:var(--ink)}.quote .w{opacity:1}}
 </style>
 </head>
 <body>
