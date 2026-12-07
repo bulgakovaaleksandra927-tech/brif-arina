@@ -472,7 +472,7 @@ h3{font-size:16pt;margin:14px 0 6px}.steps li{padding:6px 0 6px 40px}.steps li:b
     <button type="button" class="btn ghost" id="copy">Скопировать текстом</button>
   </div>
   <p class="note rv">«Отправить» копирует ваши ответы и открывает чат с Александрой в Telegram: останется вставить и нажать «Отправить». Если Telegram не открывается, скачайте файл и пришлите его любым удобным способом.</p>
-  <p class="note rv">Ответы хранятся только в этом браузере на этом устройстве и никуда не уходят, пока вы их не отправите. Открываете с другого телефона или компьютера: там ответов не будет. <button type="button" id="reset" style="all:unset;color:var(--red-deep);cursor:pointer;text-decoration:underline">Очистить ответы</button></p>
+  <p class="note rv">Ответы сохраняются в этом браузере и, пока вы пишете, примерно раз в минуту сами передаются Александре. На другом телефоне или компьютере их на экране не будет, но то, что уже передано, у Александры не пропадёт. <button type="button" id="reset" style="all:unset;color:var(--red-deep);cursor:pointer;text-decoration:underline">Очистить ответы</button></p>
 </div></section>
 </main>
 
@@ -536,8 +536,51 @@ function save(){
     try{localStorage.setItem(KEY,JSON.stringify(data)); statusEl.className="status ok"; statusText.textContent="Сохранено в "+hhmm(new Date());}
     catch(e){statusEl.className="status"; statusText.textContent="Не сохраняется: скачайте ответы файлом";}
     progress();
+    scheduleSync();
   },350);
 }
+
+// передача ответов Александре (Google Форма → таблица на её Диске)
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfTjL4YFYdvBQ4WYNmiZorIeDgZZs46FV42ASWkZLRtjUIl1g/formResponse";
+const F={text:"entry.384249073",data:"entry.1744977216",pct:"entry.812083928",dev:"entry.536715699"};
+function deviceId(){
+  let id=""; try{id=localStorage.getItem(KEY+"_dev")||""}catch(e){}
+  if(!id){id=Math.random().toString(36).slice(2,8); try{localStorage.setItem(KEY+"_dev",id)}catch(e){}}
+  const ua=navigator.userAgent, kind=/iPhone/.test(ua)?"iPhone":/iPad/.test(ua)?"iPad":/Android/.test(ua)?"Android":/Mac/.test(ua)?"Mac":/Windows/.test(ua)?"Windows":"другое";
+  return kind+" · "+id;
+}
+let lastSent=""; try{lastSent=localStorage.getItem(KEY+"_sent")||""}catch(e){}
+let syncTimer=null, lastSyncAt=0;
+function payload(){
+  const clean={...data}; delete clean._saved;
+  const json=JSON.stringify(clean);
+  return {json, body:new URLSearchParams({[F.text]:compose(),[F.data]:json,[F.pct]:document.getElementById("pct").textContent,[F.dev]:deviceId()})};
+}
+function hasAnswers(){return Object.keys(data).some(k=>k!=="_saved"&&data[k])}
+async function syncNow(force){
+  clearTimeout(syncTimer);
+  if(!hasAnswers()) return false;
+  const p=payload();
+  if(!force && p.json===lastSent) return true;
+  try{
+    await fetch(FORM,{method:"POST",mode:"no-cors",body:p.body,keepalive:true});
+    lastSent=p.json; lastSyncAt=Date.now(); try{localStorage.setItem(KEY+"_sent",lastSent)}catch(e){}
+    statusEl.className="status ok"; statusText.textContent="Сохранено и передано в "+hhmm(new Date());
+    return true;
+  }catch(e){ statusText.textContent="Сохранено на устройстве, передадим позже"; return false; }
+}
+function scheduleSync(){
+  clearTimeout(syncTimer);
+  const wait=Math.max(15000, 60000-(Date.now()-lastSyncAt));
+  syncTimer=setTimeout(()=>syncNow(false),wait);
+}
+function beacon(){
+  if(!hasAnswers()) return;
+  const p=payload(); if(p.json===lastSent) return;
+  if(navigator.sendBeacon && navigator.sendBeacon(FORM,p.body)){lastSent=p.json; try{localStorage.setItem(KEY+"_sent",lastSent)}catch(e){}}
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden") beacon();});
+addEventListener("pagehide",beacon);
 function fill(){
   document.querySelectorAll("textarea[data-k]").forEach(t=>{if(data[t.dataset.k]) t.value=data[t.dataset.k]; autosize(t);});
   document.querySelectorAll("input[type=checkbox][data-k]").forEach(c=>{c.checked=!!data[c.dataset.k]});
@@ -613,10 +656,12 @@ function download(){
 document.getElementById("copy").addEventListener("click",async()=>{toast(await copy(compose())?"Ответы скопированы":"Не удалось скопировать: скачайте файлом")});
 document.getElementById("download").addEventListener("click",()=>{download();toast("Файл с ответами скачан")});
 document.getElementById("send").addEventListener("click",async()=>{
+  const sent=await syncNow(true);
   const ok=await copy(compose());
-  toast(ok?"Ответы скопированы. Вставьте их в чат с Александрой":"Скачиваю файл: пришлите его Александре");
-  if(!ok) download();
-  setTimeout(()=>window.open(TG,"_blank","noopener"),900);
+  if(sent) toast("Ответы переданы Александре. Спасибо! Можно ещё написать ей в Telegram");
+  else toast(ok?"Ответы скопированы. Вставьте их в чат с Александрой":"Скачиваю файл: пришлите его Александре");
+  if(!sent && !ok) download();
+  setTimeout(()=>window.open(TG,"_blank","noopener"),1400);
 });
 document.getElementById("reset").addEventListener("click",()=>{
   if(!confirm("Удалить все ответы на этом устройстве? Вернуть их будет нельзя.")) return;
